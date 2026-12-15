@@ -2,3 +2,37 @@
 .lessonlist{display:grid;gap:8px;margin:16px 0}.lessonlist button{text-align:left}.selected{background:var(--hover);border-color:var(--accent)}.search{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}.filters{display:flex;gap:8px;margin:12px 0}.reference{margin-top:16px}progress{width:100%;accent-color:var(--accent)}hr{border:0;border-top:1px solid var(--line);margin:24px 0}button:disabled{opacity:.45;cursor:not-allowed}
 .tip{margin-top:16px;border-left:3px solid var(--accent)}.lab+.panel{margin-top:16px}a{color:var(--accent);overflow-wrap:anywhere}
 .editor{width:100%;min-height:260px;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:16px;font:15px/1.7 monospace}.program .lab{align-items:start}
+/* Responsive layout: prevent intrinsic grid widths from expanding viewport. */
+html,body,#root{width:100%;min-width:0;margin:0}
+.shell,main,.page,aside,nav,.lab,.lab>*,.panel,.cards,.tile,.program{min-width:0}
+.shell{grid-template-columns:235px minmax(0,1fr)}
+.lab{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.panel svg{display:block;max-width:100%;height:auto}
+pre,textarea{max-width:100%;overflow-wrap:anywhere}
+.filters{flex-wrap:wrap}
+@media(max-width:850px){
+.shell{grid-template-columns:minmax(0,1fr)}
+aside{width:100%;position:sticky;top:0;z-index:10;background:var(--bg);height:auto;padding:10px 12px}
+nav{display:flex;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+nav button{flex:0 0 auto;min-height:44px;padding:8px 12px}
+.lab{grid-template-columns:minmax(0,1fr)}
+.page,header,footer{padding:16px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{padding:24px}
+button{min-height:44px}
+input,textarea{font-size:16px}
+}
+@media(max-width:480px){
+.page,header,footer{padding:12px}
+.cards{grid-template-columns:minmax(0,1fr);gap:10px}
+.tile{min-height:120px;padding:16px}
+.panel{padding:16px}
+.hero{padding:22px 18px}
+.hero h1{font-size:clamp(32px,10vw,46px)}
+.hero .primary{width:100%}
+.orbit{display:none}
+.sectionhead{gap:8px;flex-wrap:wrap}
+.stats h2{font-size:18px;overflow-wrap:anywhere}
+.editor{min-height:220px}
+.brand{margin-bottom:6px}
+}
