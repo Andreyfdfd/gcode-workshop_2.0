@@ -36,3 +36,5 @@ input,textarea{font-size:16px}
 .editor{min-height:220px}
 .brand{margin-bottom:6px}
 }
+
+.program-editor,.program-preview{min-width:0}.program h3{font-size:14px;letter-spacing:.025em;margin:12px 0;color:var(--text)}.program .lab{grid-template-columns:minmax(0, .85fr) minmax(0,1.35fr)}.engineering-plot{border:1px solid var(--line);border-radius:8px;margin-bottom:12px}.trajectory-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:12px 0}.trajectory-legend span:first-child{color:var(--accent)}.trajectory-legend span:last-child{color:#d39a28}.program-preview canvas{display:block;max-width:100%;touch-action:none}.program-preview pre{font-size:13px}.program .filters button{padding:8px 12px}.program .editor{line-height:1.8}@media(max-width:850px){.program .lab{grid-template-columns:minmax(0,1fr)}.program .filters button{flex:1 1 auto}}
