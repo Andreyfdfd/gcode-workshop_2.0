@@ -1,7 +1,7 @@
 name: Engineering preview
 on:
   push:
-    branches: ['feature/engineering-education-2']
+    branches: ['feature/engineering-education-2', 'feature/calculator-suite-3']
   pull_request:
     branches: [main]
 permissions:
