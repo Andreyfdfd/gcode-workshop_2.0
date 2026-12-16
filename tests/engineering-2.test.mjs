@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('../src/calculations.ts',import.meta.url),'utf8');
+const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {calculate}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+test('material utilization',()=>{const r=calculate(9,['0,8','1,2']);near(r[0].value,2/3);near(r[1].value,200/3);near(r[2].value,.4);assert.deepEqual(calculate(9,['2','1']),[]);assert.deepEqual(calculate(9,['1','0']),[])});
+test('bore allowance',()=>{assert.deepEqual(calculate(10,['18','20']).map(x=>x.value),[2,1]);assert.deepEqual(calculate(10,['20','18']),[])});
+test('taper angles',()=>{const r=calculate(11,['40','30','100']);near(r[0].value,.1);near(r[1].value,Math.atan(.05)*180/Math.PI);near(r[2].value,2*r[1].value);assert.deepEqual(calculate(11,['30','40','100']),[]);assert.deepEqual(calculate(11,['40','30','0']),[])});
+test('batch time',()=>{assert.deepEqual(calculate(12,['5','2','30','20']).map(x=>x.value),[170,8.5]);for(const n of ['0','1.5','1e3','Infinity'])assert.deepEqual(calculate(12,['5','2','30',n]),[])});
